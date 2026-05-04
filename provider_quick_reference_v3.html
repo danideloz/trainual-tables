@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provider Quick Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple:       #6B4EFF;
+    --purple-dark:  #4B2FD4;
+    --purple-light: #EDE8FF;
+    --purple-mid:   #C4B5FD;
+    --text:         #1a1a2e;
+    --text-mid:     #555570;
+    --text-light:   #9090aa;
+    --border:       #e8e4f4;
+    --bg:           #f8f7ff;
+    --white:        #ffffff;
+    --group-bg:     #f0ecff;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    padding: 32px 28px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .header {
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .subtitle em {
+    color: var(--purple);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(107, 78, 255, 0.08), 0 1px 2px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+
+  thead tr {
+    background: var(--purple);
+  }
+
+  thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .group-header td {
+    background: var(--group-bg);
+    padding: 7px 14px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--purple-dark);
+    border-top: 2px solid var(--purple-mid);
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr:not(.group-header) {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  tbody tr:not(.group-header):last-child {
+    border-bottom: none;
+  }
+
+  tbody tr:not(.group-header):hover {
+    background: #faf8ff;
+  }
+
+  td {
+    padding: 10px 14px;
+    vertical-align: top;
+  }
+
+  .provider-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .provider-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-light);
+    display: block;
+  }
+
+  .auth-primary {
+    font-size: 12.5px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .auth-secondary {
+    font-size: 11.5px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .auth-rec {
+    font-size: 10.5px;
+    color: var(--purple);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+    margin-bottom: 3px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .badge-fee {
+    background: #fff8e6;
+    color: #7a5500;
+    border: 1px solid #f0c040;
+  }
+
+  .badge-beta {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    border: 1px solid var(--purple-mid);
+  }
+
+  .badge-flag {
+    background: #fdeaea;
+    color: #9a1f1f;
+    border: 1px solid #e8aaaa;
+  }
+
+  .badge-setup {
+    background: #fff3e0;
+    color: #7a4500;
+    border: 1px solid #ffcc80;
+  }
+
+  .notes-cell {
+    font-size: 12px;
+    color: var(--text-mid);
+    max-width: 300px;
+  }
+
+  .notes-cell .note {
+    margin-bottom: 4px;
+  }
+
+  .cost-cell {
+    font-size: 12px;
+    color: var(--text-mid);
+    min-width: 150px;
+  }
+
+  .cost-none {
+    color: var(--border);
+  }
+
+  .col-provider { width: 16%; }
+  .col-auth     { width: 21%; }
+  .col-cost     { width: 20%; }
+  .col-notes    { width: 43%; }
+
+  .footnote {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--text-light);
+    line-height: 1.9;
+    max-width: 900px;
+    padding: 12px 14px;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .footnote strong {
+    color: var(--purple);
+    font-weight: 600;
+  }
+
+  .footnote .dot {
+    color: var(--purple-mid);
+    margin: 0 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>Provider quick reference</h2>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th class="col-provider">Provider</th>
+      <th class="col-auth">Auth method</th>
+      <th class="col-cost">API token cost</th>
+      <th class="col-notes">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- STANDARD -->
+    <tr class="group-header"><td colspan="4">Standard — no pre-work needed</td></tr>
+
+    <tr>
+      <td class="provider-name">Justworks</td>
+      <td class="auth-primary">OAuth</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">—</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Gusto</td>
+      <td class="auth-primary">OAuth</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">—</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Paycor</td>
+      <td class="auth-primary">OAuth</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">—</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Deel</td>
+      <td class="auth-primary">OAuth</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">Does not provide phone numbers.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">BambooHR</td>
+      <td>
+        <div class="auth-primary">OAuth <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">Credentials also available</div>
+      </td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">—</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">QuickBooks Online Payroll</td>
+      <td class="auth-primary">Credentials</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">No manager sync — Reports To will be blank and org chart won't populate.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Namely</td>
+      <td>
+        <div class="auth-primary">API token <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">Credentials also available</div>
+      </td>
+      <td class="cost-cell">Free</td>
+      <td class="notes-cell">API token recommended for faster data syncing.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">TriNet HR Platform <span class="provider-sub">(fka Zenefits)</span></td>
+      <td>
+        <div class="auth-primary">API token <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">Credentials also available</div>
+      </td>
+      <td class="cost-cell">Free</td>
+      <td class="notes-cell">API token recommended for faster data syncing.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Square Payroll</td>
+      <td>
+        <div class="auth-primary">OAuth <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">Credentials also available</div>
+      </td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">OAuth returns department and manager. Credentials returns DOB but not department or manager.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Paychex Flex</td>
+      <td>
+        <div class="auth-primary">Credentials <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">API token also available</div>
+      </td>
+      <td class="cost-cell"><span class="badge badge-fee">Fee</span> Varies — contact Paychex.</td>
+      <td class="notes-cell">Credentials is free. API token access has additional costs — contact Paychex for pricing.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Paycom</td>
+      <td>
+        <div class="auth-primary">Credentials <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">API token also available</div>
+      </td>
+      <td class="cost-cell"><span class="badge badge-fee">Fee</span> Varies — contact Paycom.<br>MSA also required.</td>
+      <td class="notes-cell">Credentials is free. API token access has additional costs and requires signing an MSA — contact Paycom for pricing.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Paylocity</td>
+      <td>
+        <div class="auth-primary">Credentials <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">API token also available</div>
+      </td>
+      <td class="cost-cell"><span class="badge badge-fee">Fee</span> $2 per employee / month.</td>
+      <td class="notes-cell">Credentials is free. API token access costs $2 per employee/month — contact Paylocity for pricing.</td>
+    </tr>
+
+    <!-- EXTENDED SETUP -->
+    <tr class="group-header"><td colspan="4">Extended setup — prep work required before connecting</td></tr>
+
+    <tr>
+      <td class="provider-name">ADP Run</td>
+      <td class="auth-primary">Credentials</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">Manual admin user must be added in ADP before connecting. No department data — no Department groups will be created.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">ADP Workforce Now</td>
+      <td class="auth-primary">Credentials</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">Manual admin user must be added in ADP before connecting. Future-dated employees appear with email, phone, and DOB missing until hire date arrives.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Insperity</td>
+      <td>
+        <div class="auth-primary">API token <span class="auth-rec">(recommended)</span></div>
+        <div class="auth-secondary">Credentials also available</div>
+      </td>
+      <td class="cost-cell">Free — requires signing ToU and emailing Insperity to request access.</td>
+      <td class="notes-cell">Pre-work required for both auth methods. API token requires signing ToU and emailing Insperity — allow time for approval before customer connects.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Personio</td>
+      <td class="auth-primary">API token</td>
+      <td class="cost-cell">Free</td>
+      <td class="notes-cell">Customer must complete 3 steps in Personio before opening Finch Connect: sign up for partner trial, generate API credential, have Client ID + Secret + subdomain ready.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Workday</td>
+      <td class="auth-primary">API token</td>
+      <td class="cost-cell">Free</td>
+      <td class="notes-cell">8-step ISU setup (~20 min). Admin privileges required. Some fields need optional domain security policies enabled — check these if fields are missing after connecting.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">UKG Pro</td>
+      <td class="auth-primary">API token</td>
+      <td class="cost-cell">Free</td>
+      <td class="notes-cell">
+        <div class="note">2-step setup — create a service account in UKG Pro, then retrieve API keys and Web Service URL. Admin privileges required.</div>
+        <div class="note">Feature flag must be enabled before customer can connect — post in #hris-sync-troubleshooting.</div>
+        <div style="margin-top: 5px;"><span class="badge badge-flag">Feature flag</span></div>
+      </td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Ceridian Dayforce</td>
+      <td class="auth-primary">Assisted</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">30–45 min setup. Weekly sync only. Two-week configuration period after customer completes setup — no data flows until complete.</td>
+    </tr>
+
+    <tr>
+      <td class="provider-name">Alliance HCM</td>
+      <td class="auth-primary">Assisted</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">
+        <div class="note">Feature flag must be enabled before customer can connect — post in #hris-sync-troubleshooting.</div>
+        <div class="note">Weekly sync. Two-week setup period. No published Finch auth guide — escalate to Finch if customer gets stuck.</div>
+        <div style="margin-top: 5px;">
+          <span class="badge badge-flag">Feature flag</span>
+          <span class="badge badge-beta">Beta w/ Finch</span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- NOT VIA FINCH -->
+    <tr class="group-header"><td colspan="4">Not a Finch integration</td></tr>
+
+    <tr>
+      <td class="provider-name">Rippling</td>
+      <td class="auth-primary">Routed to Rippling</td>
+      <td class="cost-cell cost-none">—</td>
+      <td class="notes-cell">Separate direct integration — continuous sync not available. Sync behaviors and troubleshooting steps in this doc do not apply. Requires Rippling Identity &amp; Access Management package (~$4 PEPM).</td>
+    </tr>
+
+  </tbody>
+</table>
+
+<p class="footnote">
+  <strong>Auth methods:</strong>
+  OAuth — redirected to HRIS login; most durable, often enables real-time updates
+  <span class="dot">·</span>
+  API token — customer generates key in HRIS settings; very stable, rarely needs re-auth
+  <span class="dot">·</span>
+  Credentials — logs in through Finch Connect; more prone to re-auth events
+  <span class="dot">·</span>
+  Assisted — Finch's ops team handles data collection; weekly cadence, two-week setup
+</p>
+
+</body>
+</html>
